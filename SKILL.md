@@ -1,6 +1,6 @@
 ---
 name: readme-architect
-description: Builds or audits concise, evidence-grounded GitHub README.md files that adapt dynamically to any project type (software, cloud/IaC, CLI, ML/data, learning guides, datasets, or non-technical repositories) for both non-technical and technical readers. Enforces the Zero-Code-Open standard (a reader understands the entire project, usage, architecture or structure, and tradeoffs from the README alone without opening files), progressive disclosure via collapsible details drawers, table-over-essay structure, zero AI slop, and zero runtime dependencies. Use whenever a user asks to write, rewrite, improve, structure, or audit a project README, documentation landing page, or repository presentation.
+description: Builds or audits concise, evidence-grounded GitHub README.md files for both non-technical and technical readers across software, infrastructure, data, learning, and non-code repositories. Enforces the Zero-Code-Open standard so readers understand project usage, architecture or structure, and tradeoffs without opening source files, using collapsible details drawers, scannable tables, and zero AI slop. Use when creating, rewriting, auditing, or structuring a README.md or project documentation landing page.
 license: MIT
 compatibility: No runtime dependencies; optional Node.js 18+ for scripts/lint_readme.mjs
 ---

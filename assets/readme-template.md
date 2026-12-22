@@ -5,7 +5,7 @@
 **One direct sentence stating what the project does and its primary proof or constraint.**
 
 [![CI](https://img.shields.io/github/actions/workflow/status/OWNER/REPO/ci.yml?branch=main&style=flat-square&color=22c55e)](https://github.com/OWNER/REPO/actions)
-[![License](https://img.shields.io/badge/License-MIT-64748b?style=flat-square)](LICENSE)
+![License](https://img.shields.io/badge/License-MIT-64748b?style=flat-square)
 [![Demo](https://img.shields.io/badge/Demo-Live-0ea5e9?style=flat-square)](https://example.org)
 
 <p>
@@ -98,4 +98,4 @@ REPO/
 
 ---
 
-**Author:** Name ([GitHub](https://github.com/OWNER)) · **License:** [MIT](LICENSE)
+**Author:** Name ([GitHub](https://github.com/OWNER)) · **License:** MIT (link root LICENSE file if present)
