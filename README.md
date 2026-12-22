@@ -101,7 +101,7 @@ readme-architect/
 
 `references/section-playbook.md` adapts section structure dynamically across eight repository types:
 1. **Cloud, IaC & DevOps**: Network/IAM Mermaid flow, `$0` dry-run vs live deploy, `> [!CAUTION]` teardown commands, cost breakdown, and RCAs.
-2. **Full-Stack Web & API**: Live demo credentials, verified CI/test/container metrics, API route tables, and env var tables.
+2. **Full-Stack Web & API**: Live mock or guest demo links, verified CI/test/container metrics, API route tables, and env var tables.
 3. **CLI & Sysadmin Toolkits**: Above-the-fold command matrix, `--dry-run`/mutating flags, system binary prerequisites, and safety caveats.
 4. **Mobile Apps (Flutter / Capacitor / RN)**: Direct APK/Release link before dev build commands, offline storage details, and signing notes.
 5. **ML & Data Notebooks**: Safety disclaimers, inference flow diagram, artifact provenance, and split-verified evaluation metrics.

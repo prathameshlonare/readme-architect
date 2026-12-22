@@ -5,7 +5,7 @@ Pick only the sections that earn their space for the repository's type. A 100-li
 ## Universal Skeleton (All Projects)
 
 1. **Header**: Project title + 1-sentence concrete tagline (front-loading searchable stack/domain nouns) + 3 to 4 `style=flat-square` badges (verified CI, license, release/demo only).
-2. **Context (2 to 3 sentences)**: Problem solved, runtime mode (e.g., offline, `$0` mock demo, local server, AWS deploy), and live link/credentials if applicable.
+2. **Context (2 to 3 sentences)**: Problem solved, runtime mode (e.g., offline, `$0` mock demo, local server, AWS deploy), and a live guest or mock demo link if applicable.
 3. **Visual Proof**: Architecture diagram (Mermaid or local image) or 1 crisp screenshot/recording.
 4. **What It Does (Table)**: 3-column table (`Layer / Feature` | `How` | `Why It Matters`) instead of bulleted paragraphs.
 5. **Quick Start**: Keep open outside `<details>` for fast Time-to-Hello-World and linear LLM parsing. State prerequisites immediately above, then 3 to 6 copy-paste commands to install, run, and verify. Include Windows PowerShell vs Linux/macOS notes if they differ. When multiple runtime modes exist (such as `$0` mock/offline vs live Redis/AWS), include a 2-to-3 line snippet showing how to switch to live mode.
@@ -27,7 +27,7 @@ Pick only the sections that earn their space for the repository's type. A 100-li
   - `Incident & Recovery / RCA` (link to `RCA.md` or summarize real failures caught during testing)
 
 ### 2. Full-Stack Web App / API Platform
-- **Live Demo Block**: URL + non-sensitive demo account credentials if mock/demo mode exists.
+- **Live Demo Block**: Public URL + 1-click guest or mock-role flow if mock/demo mode exists (never include real secrets or passwords).
 - **Verified Metrics Table** (only if measured): CI jobs/time, test suites passed, container size optimization, SAST/CVE scan status, citing exact commands.
 - **Quick Start**: Local dev/`$0` mock mode, concrete env/flag switch for live mode, Docker container run + `/health` check, and test suite command.
 - **`<details>` Drawers to Include**:

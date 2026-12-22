@@ -16,7 +16,7 @@
 
 </div>
 
-2 to 3 plain-English sentences explaining the problem this solves, how the project runs (offline, local mock mode, or live deployment), and any demo login credentials if applicable.
+2 to 3 plain-English sentences explaining the problem this solves, how the project runs (offline, local mock mode, or live deployment), and a link to a live guest or mock demo if applicable.
 
 ## Architecture
 

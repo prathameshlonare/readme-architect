@@ -27,6 +27,7 @@ Every rule below eliminates patterns that make READMEs unreadable, inflated, or 
 - **Verify every command**: Only write `npm ci`, `yarn start`, `pytest`, or `terraform apply` after confirming the exact lockfile, script, or `.tf` root exists. Note OS differences (`.\venv\Scripts\...` on Windows vs `source venv/bin/activate` on Linux).
 - **No fabricated metrics**: Every number (latency, test count, coverage, image size, resource count, accuracy) must trace to a verified test run, CI output, or file inspection. If unmeasured, omit the number.
 - **No stale placeholders**: Never leave `yourusername`, `<your-repo-url>`, `<project-name>`, or `{{TODO}}` in clone commands or links.
+- **No real secrets or tokens**: Never embed real passwords, API keys, or private tokens in README examples; point to guest/mock demo modes or environment variable names instead.
 - **Match license and CI claims to reality**: Only add a License badge or link if a `LICENSE` file exists in the repo, and only emit a GitHub Actions CI badge if both the default branch (`main` vs `master`) and workflow filename are confirmed.
 - **Verify image and doc links**: Every relative image (`screenshots/...`, `docs/...`) and doc link (`RCA.md`) must exist on disk at that exact path and casing.
 - **Truthful authorship**: If built with a team or forked from another repo, state the exact scope of your contributions instead of claiming solo ownership.

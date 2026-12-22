@@ -43,7 +43,7 @@ Structure the page in two layers:
 1. **Above the Fold (Non-Tech + 10-to-30s Scan)**:
    - Centered header: project name, 1-sentence value hook (front-load concrete stack, protocol, and problem-domain nouns in the first 200 words for both F-pattern human scanners and AI agents), and at most **3 to 4 `style=flat-square` badges** (only for real CI workflows, verified license, live demo, or release).
    - Quick anchor nav links (optional for longer READMEs).
-   - 2 to 3 sentence plain-English context: who/why it was built, whether it runs `$0` locally/offline or needs cloud/API keys, and demo credentials if a public demo exists.
+   - 2 to 3 sentence plain-English context: who/why it was built, whether it runs `$0` locally/offline or needs external services, and a live guest or mock demo link if available (never write real secrets or passwords into a README).
    - 1 visual proof: architecture diagram (Mermaid or verified local image) or primary UI/terminal recording. Use `<picture>` for dark/light image variants (never `#gh-dark-mode-only`). When drawing Mermaid flowcharts, keep auth/verification gates accurate (do not draw dev/mock edges bypassing auth unless code actually skips it), label async retry/failure paths, and point operator/requeue arrows in the true request direction.
 2. **Scannable Core + Progressive Disclosure (Tech Depth Without Essay Bloat)**:
    - **What It Does / Key Capabilities** (`Feature` or `Layer` | `How` | `Why It Matters` table).
