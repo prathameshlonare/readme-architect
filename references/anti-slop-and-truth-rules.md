@@ -3,7 +3,7 @@
 Every rule below eliminates patterns that make READMEs unreadable, inflated, or untrustworthy.
 
 ## 1. Anti-Essay Rules (Respect the Reader's Time)
-- **No throat-clearing intros or portability-failing filler**: Cut *"In today's fast-paced digital landscape..."*, *"This project aims to provide a modern, comprehensive solution..."*, and *"Welcome to X!"*. Apply the portability test: if a sentence could move unchanged to another repository (*"Built with clean architecture for scalability"*), cut it or replace it with a concrete mechanism or verified number. Start directly with what the software does.
+- **No throat-clearing intros or portability-failing filler**: Cut `"In today's fast-paced digital landscape..."`, `"This project aims to provide a modern, comprehensive solution..."`, and `"Welcome to X!"`. Apply the portability test: if a sentence could move unchanged to another repository (*"Built with clean architecture for scalability"*), cut it or replace it with a concrete mechanism or verified number. Start directly with what the software does.
 - **3-sentence paragraph cap**: If a prose block exceeds 3 sentences, convert it into a 2-to-3 column table or tight bullets.
 - **No redundant sections or repeated facts**: Never write both `## Features` and `## Features Overview`, or repeat `## Documentation` twice. State each metric (test count, resource count, `$0` mode note) once in its primary section rather than repeating it across `What It Does`, `Known Limitations`, and `Repository Structure`. Never restate the same stack list in prose, a bullet list, and a table.
 - **No cookie-cutter template trap**: Tailor headings to the project's domain (`What Each Script Does`, `The Break-Fix Engine`, `Operations & Incident Runbooks`) instead of defaulting blindly to `Features -> Installation -> Usage -> Contributing -> License`.
@@ -24,7 +24,7 @@ Every rule below eliminates patterns that make READMEs unreadable, inflated, or 
 - **No emoji overload**: Use `0` emojis in section headings (`## Architecture`, not `## 🏗️ Architecture` or `## ✨ Features`). Keep badges `style=flat-square` (max 3 to 4 at the top; never use `style=for-the-badge` walls).
 
 ## 3. Evidence & Truth Grounding
-- **Verify every command**: Only write `npm ci`, `yarn start`, `pytest`, or `terraform apply` after confirming the exact lockfile, script, or `.tf` root exists. Note OS differences (`.\venv\Scripts\...` on Windows vs `source venv/bin/activate` on Linux).
+- **Verify every command**: Only write `npm ci`, `yarn start`, `pytest`, or `terraform apply` after confirming the exact lockfile, script, or `.tf` root exists. A manifest that pins the tool and target (a `packageManager` field, a `platformio.ini` environment) also confirms its canonical command; label such commands in the README as declared by the manifest, not run-verified, whenever they were not executed. Note OS differences (`.\venv\Scripts\...` on Windows vs `source venv/bin/activate` on Linux).
 - **No fabricated metrics**: Every number (latency, test count, coverage, image size, resource count, accuracy) must trace to a verified test run, CI output, or file inspection. If unmeasured, omit the number.
 - **No stale placeholders**: Never leave `yourusername`, `<your-repo-url>`, `<project-name>`, or `{{TODO}}` in clone commands or links.
 - **No real secrets or tokens**: Never embed real passwords, API keys, or private tokens in README examples; point to guest/mock demo modes or environment variable names instead.

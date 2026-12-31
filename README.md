@@ -99,7 +99,7 @@ readme-architect/
 <details>
 <summary><b>Supported Project Archetypes (8 Tech & Non-Tech Types)</b></summary>
 
-`references/section-playbook.md` adapts section structure dynamically across eight repository types:
+`references/section-playbook.md` adapts section structure dynamically across eight repository types, plus hardware, curated-list, and monorepo patterns:
 1. **Cloud, IaC & DevOps**: Network/IAM Mermaid flow, `$0` dry-run vs live deploy, `> [!CAUTION]` teardown commands, cost breakdown, and RCAs.
 2. **Full-Stack Web & API**: Live mock or guest demo links, verified CI/test/container metrics, API route tables, and env var tables.
 3. **CLI & Sysadmin Toolkits**: Above-the-fold command matrix, `--dry-run`/mutating flags, system binary prerequisites, and safety caveats.
@@ -115,7 +115,7 @@ readme-architect/
 <summary><b>Non-Goals and Known Limitations</b></summary>
 
 - **Non-Goals**: Not designed for `CHANGELOG.md`, incident `RCA.md` post-mortems, `CONTRIBUTING.md`, or `AGENTS.md` machine-instruction files (use dedicated post-mortem or agent-spec formats for those).
-- **Linter scope**: `scripts/lint_readme.mjs` deterministically checks em dashes, 32 banned words, heading emojis, placeholders, `#gh-dark-mode-only` hashes, `for-the-badge` walls, broken local links, and `Quick Start` placement; semantic checks (portability test, fragment stacks, command accuracy) remain part of the Pre-Ship Gate.
+- **Linter scope**: `scripts/lint_readme.mjs` deterministically checks em dashes, 32 banned words, placeholders, `#gh-dark-mode-only` hashes, `for-the-badge` walls, broken local links, broken anchor links, and `Quick Start` placement, and warns on heading emojis, empty image alt text, and long pages without a Contents index; semantic checks (portability test, fragment stacks, command accuracy) remain part of the Pre-Ship Gate.
 
 </details>
 

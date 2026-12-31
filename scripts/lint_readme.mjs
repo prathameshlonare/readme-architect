@@ -100,10 +100,10 @@ function lintMarkdown(filePath, { subdoc = false } = {}) {
     }
   });
 
-  // 3. Heading emojis
+  // 3. Heading emojis (warning only: established projects use them deliberately)
   proseLines.forEach((line, idx) => {
     if (/^#{1,6}\s+/.test(line) && /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(line)) {
-      errors.push({ gate: 'no_heading_emojis', line: idx + 1, message: `Emoji found in heading: ${line.trim()}` });
+      warnings.push({ gate: 'no_heading_emojis', line: idx + 1, message: `Emoji found in heading: ${line.trim()}` });
     }
   });
 
@@ -130,7 +130,7 @@ function lintMarkdown(filePath, { subdoc = false } = {}) {
 
   // 6. Badge style & count checks
   const badgeMatches = raw.match(/https:\/\/img\.shields\.io\/[^\s)"'>]+|https:\/\/github\.com\/[^/\s]+\/[^/\s]+\/actions\/workflows\/[^\s)"'>]+badge\.svg/g) || [];
-  if (raw.includes('style=for-the-badge')) {
+  if (proseText.includes('style=for-the-badge')) {
     errors.push({ gate: 'flat_square_badges', line: 1, message: 'Use style=flat-square instead of style=for-the-badge' });
   }
   if (!subdoc && badgeMatches.length > 4) {
@@ -153,10 +153,54 @@ function lintMarkdown(filePath, { subdoc = false } = {}) {
         errors.push({ gate: 'open_quick_start', line: quickStartIdx + 1, message: 'Quick Start must not sit inside a <details> drawer' });
       }
     }
-    if (rawLines.length > 230) {
-      warnings.push({ gate: 'length_budget', line: rawLines.length, message: `${rawLines.length} lines exceeds 230-line target budget` });
+    if (rawLines.length > 230 && !/^#{1,6}\s+.*?\b(contents|table of contents)\b/im.test(proseText)) {
+      warnings.push({ gate: 'length_budget', line: rawLines.length, message: `${rawLines.length} lines exceeds 230-line target budget with no Contents heading` });
     }
   }
+
+  // 9. Image alt text and long-page Contents (warnings only)
+  rawLines.forEach((line, idx) => {
+    if (/!\[\s*\](?:\(|\[)/.test(line)) {
+      warnings.push({ gate: 'image_alt_text', line: idx + 1, message: 'Image has empty alt text' });
+    }
+  });
+  for (const tag of raw.matchAll(/<img\b[^>]*>/gis)) {
+    const alt = tag[0].match(/\balt\s*=\s*(["'])(.*?)\1/is);
+    if (!alt || !alt[2].trim()) {
+      const lineNo = raw.slice(0, tag.index).split(/\r?\n/).length;
+      warnings.push({ gate: 'image_alt_text', line: lineNo, message: 'Image has empty alt text' });
+    }
+  }
+  if (!subdoc && rawLines.length > 250 && !/^#{1,6}\s+.*?\b(contents|table of contents)\b/im.test(proseText)) {
+    warnings.push({ gate: 'missing_contents', line: 1, message: `${rawLines.length} lines with no Contents heading (recommended past 250 lines)` });
+  }
+
+  // 10. Anchor links must resolve to a heading slug or an explicit id
+  const slugify = (text) => text.trim().toLowerCase().replace(/<[^>]+>/g, '').replace(/[`*_~]/g, '').replace(/[^\p{L}\p{N} _-]/gu, '').trim().replace(/\s+/g, '-');
+  const anchors = new Set();
+  const slugCounts = new Map();
+  proseLines.forEach((line) => {
+    const m = line.match(/^#{1,6}\s+(.*)$/);
+    if (!m) return;
+    const base = slugify(m[1]);
+    if (!base) return;
+    const n = slugCounts.get(base) || 0;
+    slugCounts.set(base, n + 1);
+    anchors.add(n === 0 ? base : `${base}-${n}`);
+  });
+  for (const mm of proseText.matchAll(/\bid\s*=\s*["']([^"']+)["']/gi)) {
+    anchors.add(mm[1].toLowerCase());
+  }
+  proseLines.forEach((line, idx) => {
+    for (const mm of line.matchAll(/!?\[[^\]]*\]\((#[^)]+)\)/g)) {
+      let anchor = mm[1].slice(1);
+      try { anchor = decodeURIComponent(anchor); } catch { /* keep raw anchor */ }
+      anchor = anchor.toLowerCase();
+      if (anchor && !anchors.has(anchor)) {
+        errors.push({ gate: 'broken_anchor', line: idx + 1, message: `Anchor link ${mm[1]} matches no heading` });
+      }
+    }
+  });
 
   return {
     file: filePath,

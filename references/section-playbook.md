@@ -8,9 +8,10 @@ Pick only the sections that earn their space for the repository's type. A 100-li
 2. **Context (2 to 3 sentences)**: Problem solved, runtime mode (e.g., offline, `$0` mock demo, local server, AWS deploy), and a live guest or mock demo link if applicable.
 3. **Visual Proof**: Architecture diagram (Mermaid or local image) or 1 crisp screenshot/recording.
 4. **What It Does (Table)**: 3-column table (`Layer / Feature` | `How` | `Why It Matters`) instead of bulleted paragraphs.
-5. **Quick Start**: Keep open outside `<details>` for fast Time-to-Hello-World and linear LLM parsing. State prerequisites immediately above, then 3 to 6 copy-paste commands to install, run, and verify. Include Windows PowerShell vs Linux/macOS notes if they differ. When multiple runtime modes exist (such as `$0` mock/offline vs live Redis/AWS), include a 2-to-3 line snippet showing how to switch to live mode.
-6. **`<details>` Drawers**: Deep technical maps tucked out of the main scroll path (endpoints, env vars, tradeoffs, `Non-Goals`, `Setup Gotchas`, repo map, and link to `AGENTS.md` / `/docs` if present).
-7. **Footer**: Author / team credit + verified License link.
+5. **Quick Start**: Keep open outside `<details>` for fast Time-to-Hello-World and linear LLM parsing. State prerequisites immediately above, then 3 to 6 copy-paste commands to install, run, and verify. Show the expected output under the run command when a real output is known (never invent one). Include Windows PowerShell vs Linux/macOS notes if they differ. When multiple runtime modes exist (such as `$0` mock/offline vs live Redis/AWS), include a 2-to-3 line snippet showing how to switch to live mode.
+6. **Contents (only past roughly 250 lines)**: A `## Contents` index with anchor links near the top, so a long page stays navigable. Short READMEs skip it.
+7. **`<details>` Drawers**: Deep technical maps tucked out of the main scroll path (endpoints, env vars, tradeoffs, `Non-Goals`, `Setup Gotchas`, repo map, and link to `AGENTS.md` / `/docs` if present).
+8. **Footer**: Author / team credit + verified License link.
 
 ---
 
@@ -58,7 +59,7 @@ Pick only the sections that earn their space for the repository's type. A 100-li
 - **Verified Evaluation Table**: Report dataset size, train/test split, and exact metrics observed (`Accuracy`, `F1`, `AUC`) with the evaluation script path. Never write ungrounded `~90%` guesses.
 
 ### 6. Library, SDK or Agent Skill
-- **Installation**: Single copy-paste command (`npm i`, `pip install`, `npx skills add`).
+- **Installation**: Single copy-paste command (`npm i`, `pip install`, `npx skills add`). Match the command and badges to where the package actually renders and publishes (GitHub repo page vs npm, PyPI, crates.io, Packagist): a registry page renders a subset of GitHub Markdown, so keep registry-facing READMEs free of `<details>` drawers and relative links that break there.
 - **Minimal Runnable Example**: 5 to 12 lines showing input -> output.
 - **Flows / API Reference Table**: Public functions, commands, or skill triggers and their inputs/outputs.
 - **`<details>` Drawers to Include**: `Directory Structure`, `Configuration Options`, and `Running Self-Tests`.
@@ -75,6 +76,24 @@ Pick only the sections that earn their space for the repository's type. A 100-li
 - **Provenance & Scope**: State exact data/content sources, included fields/assets, and explicit exclusions (never claim completeness or fields that are absent).
 - **How to Use / Download**: Direct download, CSV/PDF/Figma usage instructions, or build script only if one exists.
 - **`<details>` Drawers to Include**: `Field / Asset Schema`, `Known Gaps & Data Caveats`, `Repository Map`. Omit software `Prerequisites` if no runtime is required.
+
+### Hardware / Embedded Project
+- **Safety and power first**: Any wiring, voltage, soldering, or battery hazard goes in a `> [!WARNING]` block before build steps.
+- **Bill of Materials**: Table of parts (`Part` | `Spec` | `Qty` | `Where to get it`) with links only to real product pages found in the repo.
+- **Build and flash**: Exact toolchain, board target, and flash command per board variant. When `platformio.ini` pins the environment, the canonical `pio run` (and `pio run -t upload` for flashing) may be listed as declared by the manifest, not verified by a run. Photos of the assembled build beat renders when they exist in the repo.
+- **Validation evidence**: What was tested, on which hardware revision, with what result. Link the test data or report when present.
+- **Citation**: When the repo carries a paper, DOI, or `CITATION.cff`, add a short cite block in the footer.
+
+### Curated List (The README Is the Product)
+- **Contents first**: Category index with anchor links at the top. The list itself is the content, so the length budget does not apply the same way.
+- **One entry format, kept everywhere**: linked name, then a dash, then a one-line description ending in a period, identical on every entry, plus the curation rule for what earns a place.
+- **Contribution rules**: How to suggest an entry, in 3 to 5 lines, linking `CONTRIBUTING.md` when one exists.
+- **Split when it outgrows one page**: Move overflow categories to linked pages under `docs/`, keep a summary and link in the README. Never truncate the list to fit a line budget.
+
+### Monorepo (Root README Is a Router)
+- **Package table**: `Package` | `What it is` | `Docs / README` with a relative link per package. Detail lives in each package README, not duplicated at the root.
+- **Workspace quick start**: The one or two root commands that install and build everything, verified against the root manifest.
+- **Point, do not explain**: Link to the docs site or per-package READMEs for architecture and API detail. Zero-Code-Open applies per package, not to the whole tree in one file.
 
 ---
 
